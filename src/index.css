@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme { --color-brand:#0D9488; --color-deep:#0F766E; --color-accent:#F97316; }
+body{@apply bg-[#F8FAFC] text-[#0F172A] dark:bg-slate-950 dark:text-slate-100;}
+.card{@apply rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900;}
+.btn{@apply min-h-11 rounded-xl bg-deep px-4 font-semibold text-white disabled:opacity-50;}
+.ghost{@apply min-h-11 min-w-11 rounded-xl px-3 hover:bg-slate-500/10;}
+.input{@apply min-h-11 w-full rounded-xl border border-slate-300 bg-transparent px-3 dark:border-slate-700;}
+:focus-visible{outline:2px solid #F97316;outline-offset:2px;}
+
+@keyframes splashScale {
+  0% { transform: scale(0.85); opacity: 0; }
+  60% { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-splash-logo {
+  animation: splashScale 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
